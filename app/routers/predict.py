@@ -7,7 +7,7 @@ import os
 router = APIRouter()
 
 # load model once
-MODEL = None
+MODEL = "model/pipeline_model.pkl"
 try:
     MODEL = load_pipeline()
 except Exception as e:
@@ -44,6 +44,6 @@ async def predict(file: UploadFile = File(...)) -> Dict:
     top2 = str(classes[idx_sorted[1]]) if len(classes) > 1 else None
 
     return {
-        "result": top1,
-        "top2": top2,
+        "top1_label": top1,
+        "top2_label": top2,
     }
